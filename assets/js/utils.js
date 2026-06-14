@@ -608,25 +608,16 @@ function handleSearch(query) {
     var typeColors = { KPI: '#00C0AE', ALERT: '#FD349C', CIRCLE: '#1E49E2', SCREEN: '#B497FF', VENDOR: '#F59E0B' };
 
     dd.innerHTML = SEARCH_RESULTS_CACHE.map(function(r, i) {
-        return '<div data-search-idx="' + i + '" style="padding:10px 16px;cursor:pointer;border-bottom:1px solid var(--border);transition:background 0.15s;" ' +
+        return '<div onmousedown="event.preventDefault();selectSearchResult(\'' + r.screen + '\',\'' + r.label.replace(/'/g, '') + '\')" ' +
+            'style="padding:10px 16px;cursor:pointer;border-bottom:1px solid var(--border);transition:background 0.15s;pointer-events:auto;" ' +
             'onmouseover="this.style.background=\'var(--bg-hover)\'" onmouseout="this.style.background=\'\'">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;pointer-events:none;">' +
                 '<div style="font-size:12px;font-weight:600;color:var(--text-primary);">' + r.label + '</div>' +
-                '<div style="font-size:10px;font-weight:700;color:' + (typeColors[r.type] || '#8A9BB0') + ';background:' + (typeColors[r.type] || '#8A9BB0') + '22;padding:2px 8px;border-radius:20px;">' + r.type + '</div>' +
+                '<div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:0.5px;color:' + (typeColors[r.type] || '#8A9BB0') + ';border:1px solid ' + (typeColors[r.type] || '#8A9BB0') + '44;padding:2px 8px;border-radius:var(--radius-sm);">' + r.type + '</div>' +
             '</div>' +
-            '<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">' + r.value + '</div>' +
+            '<div style="font-size:11px;color:var(--text-muted);margin-top:2px;pointer-events:none;">' + r.value + '</div>' +
         '</div>';
     }).join('');
-
-    // Event delegation on dropdown
-    dd.onmousedown = function(e) {
-        e.preventDefault(); // Prevent input blur
-        var item = e.target.closest('[data-search-idx]');
-        if (!item) return;
-        var idx = parseInt(item.getAttribute('data-search-idx'));
-        var result = SEARCH_RESULTS_CACHE[idx];
-        if (result) selectSearchResult(result.screen, result.label);
-    };
 
     dd.style.display = 'block';
 }
