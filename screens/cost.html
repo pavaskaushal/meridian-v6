@@ -1,0 +1,40 @@
+<div id="cost-summary-strip" style="display:flex;gap:12px;margin-bottom:20px;"></div>
+
+<div class="section">
+    <div style="display:flex;gap:16px;">
+
+        <!-- LEFT: Anomaly Feed -->
+        <div style="flex:1.4;display:flex;flex-direction:column;gap:0;">
+            <div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:10px;">ANOMALY FEED · SORTED BY SAVINGS POTENTIAL</div>
+            <div id="cost-anomaly-feed"></div>
+        </div>
+
+        <!-- RIGHT: Circle Leaderboard -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:0;">
+            <div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:10px;">CIRCLE SAVINGS LEADERBOARD</div>
+            <div id="cost-leaderboard"></div>
+        </div>
+
+    </div>
+</div>
+
+<div class="section" style="margin-top:20px;">
+    <div class="data-card" style="padding:16px;">
+        <div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:14px;">OPEX OPTIMISATION SCENARIO</div>
+        <div id="cost-scenario"></div>
+    </div>
+</div>
+
+<div class="section" style="margin-top:20px;">
+    <div class="data-card" id="cost-brief-card" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+                <img src="assets/meridianlogo.svg" width="14" height="14" class="meridian-icon">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--text-primary);text-transform:uppercase;">AI Cost Intelligence Brief</span>
+                <span style="font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--kpmg-cyan);background:rgba(0,184,245,0.08);border:1px solid rgba(0,184,245,0.20);border-radius:2px;padding:2px 6px;">GROQ</span>
+            </div>
+            <button class="btn btn-secondary" onclick="generateCostBrief()" id="cost-brief-btn" style="font-size:9px;padding:3px 10px;font-family:var(--font-mono);letter-spacing:1px;font-weight:700;">&#8635; GENERATE</button>
+        </div>
+        <div id="cost-brief-text" style="font-size:13px;color:var(--text-secondary);line-height:1.8;"></div>
+    </div>
+</div>

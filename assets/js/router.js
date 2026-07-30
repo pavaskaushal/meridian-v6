@@ -41,6 +41,7 @@ function showScreen(screenId, navEl) {
             if (screenId === 'connectors')   initConnectors();
             if (screenId === 'issues')       initIssues();
             if (screenId === 'benchmarking') initBenchmarking();
+            if (screenId === 'cost')         initCost();
             if (screenId === 'dcf')          initDCF();
         });
         CURRENT_SCREEN = screenId;
