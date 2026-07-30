@@ -39,10 +39,10 @@ function renderAnomalyFeed() {
     var anomalies = window.COST_ANOMALIES || [];
 
     var catColors = {
-        'Spectrum Waste':              '#7213EA',
-        'OpEx Inefficiency':           '#F59E0B',
-        'Subscriber Acquisition Cost': '#FD349C',
-        'Revenue Leakage':             '#00C0AE',
+        'Spectrum Waste':              'var(--text-muted)',
+        'OpEx Inefficiency':           'var(--text-muted)',
+        'Subscriber Acquisition Cost': 'var(--text-muted)',
+        'Revenue Leakage':             'var(--text-muted)',
     };
 
     el.innerHTML = anomalies.map(function(a) {
@@ -230,12 +230,12 @@ function openCostAnomalyModal(id) {
     if (!box) return;
 
     var catColors = {
-        'Spectrum Waste':              '#7213EA',
-        'OpEx Inefficiency':           '#F59E0B',
-        'Subscriber Acquisition Cost': '#FD349C',
-        'Revenue Leakage':             '#00C0AE',
+        'Spectrum Waste':              'var(--text-muted)',
+        'OpEx Inefficiency':           'var(--text-muted)',
+        'Subscriber Acquisition Cost': 'var(--text-muted)',
+        'Revenue Leakage':             'var(--text-muted)',
     };
-    var color = catColors[a.category] || '#8A9BB0';
+    var color = catColors[a.category] || 'var(--text-muted)';
 
     box.innerHTML =
         '<div class="modal-header">' +
