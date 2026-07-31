@@ -45,30 +45,48 @@ function renderAnomalyFeed() {
         'Revenue Leakage':             'var(--text-muted)',
     };
 
-    el.innerHTML = anomalies.map(function(a) {
-        var color = catColors[a.category] || '#8A9BB0';
-        var sevColor = a.severity === 'HIGH' ? '#FD349C' : '#F59E0B';
-        return '<div class="data-card" style="padding:14px 16px;margin-bottom:8px;cursor:pointer;" onclick="openCostAnomalyModal(\'' + a.id + '\')">' +
-            '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;">' +
-                '<div style="flex:1;">' +
-                    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">' +
-                        '<span style="font-family:var(--font-mono);font-size:9px;font-weight:700;color:' + color + ';border:1px solid ' + color + '44;border-radius:var(--radius-sm);padding:2px 8px;">' + a.category.toUpperCase() + '</span>' +
-                        '<span style="font-family:var(--font-mono);font-size:9px;font-weight:700;color:' + sevColor + ';border:1px solid ' + sevColor + '44;border-radius:var(--radius-sm);padding:2px 8px;">' + a.severity + '</span>' +
+    var categories = [];
+    anomalies.forEach(function(a) { if (categories.indexOf(a.category) === -1) categories.push(a.category); });
+
+    el.innerHTML = '<div class="data-card" style="overflow:hidden;">' +
+        '<div style="display:grid;grid-template-columns:1fr 90px 100px 70px 20px;gap:8px;padding:8px 14px;border-bottom:1px solid var(--border);background:var(--bg);">' +
+            '<div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1px;color:var(--text-muted);">ANOMALY</div>' +
+            '<div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1px;color:var(--text-muted);text-align:right;">SAVING/YR</div>' +
+            '<div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1px;color:var(--text-muted);">CIRCLE</div>' +
+            '<div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1px;color:var(--text-muted);">CONF.</div>' +
+            '<div></div>' +
+        '</div>' +
+        categories.map(function(cat) {
+            var color = catColors[cat] || '#8A9BB0';
+            var catRows = anomalies.filter(function(a) { return a.category === cat; });
+            return '<div style="padding:5px 14px;background:var(--bg);border-bottom:1px solid var(--border);">' +
+                '<span style="font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:1px;color:' + color + ';">▸ ' + cat.toUpperCase() + ' · ' + catRows.length + ' ITEMS</span>' +
+            '</div>' +
+            catRows.map(function(a) {
+                var sevColor = a.severity === 'HIGH' ? '#FD349C' : '#F59E0B';
+                return '<div onclick="openCostAnomalyModal(\'' + a.id + '\')" ' +
+                    'style="display:grid;grid-template-columns:1fr 90px 100px 70px 20px;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;" ' +
+                    'onmouseover="this.style.background=\'var(--bg-hover)\'" onmouseout="this.style.background=\'\'">' +
+                    '<div>' +
+                        '<div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:2px;">' + a.title + '</div>' +
+                        '<div style="display:flex;align-items:center;gap:6px;">' +
+                            '<span style="font-family:var(--font-mono);font-size:8px;font-weight:700;color:' + sevColor + ';">' + a.severity + '</span>' +
+                            '<span style="font-size:10px;color:var(--text-muted);">' + a.description.substring(0, 55) + '…</span>' +
+                        '</div>' +
                     '</div>' +
-                    '<div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:2px;">' + a.title + '</div>' +
-                    '<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">' + a.circle + ' · Confidence ' + a.confidence + '%</div>' +
-                '</div>' +
-                '<div style="text-align:right;flex-shrink:0;margin-left:16px;">' +
-                    '<div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:#00C0AE;">' + a.savingLabel + '</div>' +
-                    '<div style="font-size:10px;color:var(--text-muted);">potential saving</div>' +
-                '</div>' +
-            '</div>' +
-            '<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">' + a.description.substring(0, 120) + '…</div>' +
-            '<div style="height:2px;background:var(--border);border-radius:2px;">' +
-                '<div style="height:2px;background:' + color + ';border-radius:2px;width:' + a.confidence + '%;"></div>' +
-            '</div>' +
-        '</div>';
-    }).join('');
+                    '<div style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:#00C0AE;text-align:right;">₹' + a.savingCr + ' Cr</div>' +
+                    '<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">' + a.circle + '</div>' +
+                    '<div>' +
+                        '<div style="height:3px;background:var(--border);border-radius:2px;margin-bottom:2px;">' +
+                            '<div style="height:3px;background:' + color + ';border-radius:2px;width:' + a.confidence + '%;"></div>' +
+                        '</div>' +
+                        '<div style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);">' + a.confidence + '%</div>' +
+                    '</div>' +
+                    '<div style="color:var(--text-muted);font-size:12px;">›</div>' +
+                '</div>';
+            }).join('');
+        }).join('') +
+    '</div>';
 }
 
 /* ── CIRCLE LEADERBOARD ─────────────────────────────────── */

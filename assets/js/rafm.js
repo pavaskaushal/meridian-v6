@@ -138,6 +138,10 @@ function renderVendorHeatmap() {
             '<div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-align:center;margin-bottom:5px;">' + exposure + '</div>' +
             // Tier badge
             '<div style="font-family:var(--font-mono);font-size:8px;font-weight:700;color:' + color + ';background:' + color + '18;border:1px solid ' + color + '33;border-radius:2px;text-align:center;padding:1px 4px;letter-spacing:0.5px;">' + tier + '</div>' +
+            // Risk factors
+            (v.flag ? 
+                '<div style="margin-top:5px;font-family:var(--font-mono);font-size:8px;font-weight:700;color:' + color + ';background:' + color + '15;border:1px solid ' + color + '33;border-radius:2px;padding:2px 4px;text-align:center;cursor:help;" title="' + (v.riskDetail || '').replace(/"/g,"'") + '">⚠ FLAGGED</div>'
+            : '') +
         '</div>';
     }).join('');
 }
