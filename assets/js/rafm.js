@@ -15,10 +15,19 @@ function initRafm() {
     }).map(buildAlertCard).join('') ||
         '<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:12px;">No active alerts</div>';
 
-    roaming.innerHTML = RAFM_ALERTS.filter(function(a) {
+    var tapItems = (window.TAP_LEAKAGE_QUEUE || []).map(function(t) {
+        return {
+            id: t.id, severity: t.status === 'RESOLVED' ? 'LOW' : t.status === 'IN REVIEW' ? 'MEDIUM' : 'HIGH',
+            title: 'TAP Leakage · ' + t.circle + ' (' + t.partner + ')',
+            amount: t.amount, circle: t.circle, category: 'Roaming',
+            description: t.description, age: t.age, status: t.status, owner: 'RAFM Operations'
+        };
+    });
+    var roamingItems = RAFM_ALERTS.filter(function(a) {
         var cat = (a.category || a.type || '').toUpperCase();
         return cat.includes('ROAMING');
-    }).map(buildAlertCard).join('') ||
+    });
+    roaming.innerHTML = tapItems.concat(roamingItems).map(buildAlertCard).join('') ||
         '<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:12px;">No active alerts</div>';
 
     renderVendorHeatmap();

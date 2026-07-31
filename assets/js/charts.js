@@ -217,8 +217,13 @@ function renderCompetitorSVG() {
     var tooltipBg = isLight ? '#FFFFFF'            : '#111111';
     var tooltipTxt= isLight ? '#0F172A'            : '#F9FAFB';
 
-    var bgColors    = data.map(function(d) { return d.isUs ? 'rgba(0,192,174,0.20)' : 'rgba(55,65,81,0.25)'; });
-    var borderColors= data.map(function(d) { return d.isUs ? '#00C0AE' : '#374151'; });
+    var bgColors    = data.map(function(d) {
+        var hex = d.color || '#374151';
+        return d.isUs ? 'rgba(0,192,174,0.20)' : hex + '33';
+    });
+    var borderColors= data.map(function(d) {
+        return d.isUs ? '#00C0AE' : (d.color || '#374151');
+    });
 
     _compChartInstance = new Chart(canvas, {
         type: 'bar',
@@ -231,7 +236,9 @@ function renderCompetitorSVG() {
                 borderColor: borderColors,
                 borderWidth: 1.5,
                 borderRadius: 3,
-                hoverBackgroundColor: data.map(function(d) { return d.isUs ? 'rgba(0,192,174,0.40)' : 'rgba(55,65,81,0.45)'; })
+                hoverBackgroundColor: data.map(function(d) {
+                    return d.isUs ? 'rgba(0,192,174,0.40)' : (d.color || '#374151') + '66';
+                })
             }]
         },
         options: {
